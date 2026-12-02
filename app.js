@@ -10,6 +10,11 @@
   const INITIAL_PRODUCTS = Array.isArray(window.HZ_ESSENCE_INITIAL_PRODUCTS)
     ? window.HZ_ESSENCE_INITIAL_PRODUCTS
     : [];
+  const PRODUCT_IMAGE_MIGRATIONS = {
+    "pdf-009": { name: "9PM REBEL", from: "assets/products/pdf-009.jpg", to: "assets/products/web-9pm-rebel.png" },
+    "pdf-094": { name: "BHARARA ROSE", from: "assets/products/pdf-094.jpg", to: "assets/products/web-bharara-rose.jpg" },
+    "pdf-117": { name: "JPG ULTRA MALE", from: "assets/products/pdf-117.jpg", to: "assets/products/web-ultra-male.jpg" }
+  };
   const usdNumber = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const currency = {
     ves: new Intl.NumberFormat("es-VE", { minimumFractionDigits: 0, maximumFractionDigits: 2 })
@@ -118,14 +123,22 @@
   function loadState() {
     const brand = readStorage(STORAGE.brand, DEFAULT_BRAND, (value) =>
       value && typeof value.name === "string" && typeof value.tagline === "string");
-    const products = readStorage(STORAGE.products, INITIAL_PRODUCTS, (value) =>
+    const storedProducts = readStorage(STORAGE.products, INITIAL_PRODUCTS, (value) =>
       Array.isArray(value) && value.every(isProduct));
+    let productsChanged = false;
+    const products = storedProducts.map((product) => {
+      const migration = PRODUCT_IMAGE_MIGRATIONS[product.id];
+      if (!migration || product.name !== migration.name || product.image !== migration.from) return product;
+      productsChanged = true;
+      return { ...product, image: migration.to };
+    });
     const cart = readStorage(STORAGE.cart, {}, (value) =>
       value && typeof value === "object" && !Array.isArray(value) &&
       Object.entries(value).every(([id, quantity]) => typeof id === "string" && Number.isInteger(quantity) && quantity > 0));
     state.brand = brand;
     state.products = products;
     state.cart = cart;
+    if (productsChanged) saveStorage(STORAGE.products, products);
   }
 
   function setBrand(brand) {
