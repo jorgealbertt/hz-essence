@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f3ed">
+    <meta name="description" content="HZ essence: la firma invisible de tu elegancia. Perfumes seleccionados con precios claros en USD y bolívares.">
+    <title>HZ ESSENCE — La firma invisible de tu elegancia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="catalog-images.js" defer></script>
+    <script src="catalog-data.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement-bar">
+      <span class="announcement-dot" aria-hidden="true"></span>
+      Precios transparentes, aromas que se quedan
+      <span class="announcement-note">Oferta Mayor en USD · precio Detal en Bs</span>
+    </div>
+
+    <header class="site-header">
+      <a class="brand-lockup" href="#inicio" data-action="navigate" data-view="store">
+        <img class="brand-mark-image" src="assets/brand-mark.png" alt="">
+        <span class="brand-name" data-brand>HZ ESSENCE</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-link is-active" data-action="navigate" data-view="store">Inicio</button>
+        <a class="nav-link" href="#catalogo">Catálogo</a>
+        <a class="nav-link" href="#esencia">Nuestra esencia</a>
+      </nav>
+      <div class="header-actions">
+        <button class="admin-link" data-action="navigate" data-view="admin">Administrar</button>
+        <button class="cart-button" data-action="open-cart" aria-label="Abrir carrito">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1.25"/><circle cx="18" cy="20" r="1.25"/></svg>
+          <span>Mi bolsa</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+      <button class="mobile-menu-button" data-action="open-cart" aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1.25"/><circle cx="18" cy="20" r="1.25"/></svg>
+        <span class="cart-count" id="mobile-cart-count">0</span>
+      </button>
+    </header>
+
+    <main>
+      <section id="store-view">
+        <section class="hero" id="inicio">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> PERFUMERÍA CON INTENCIÓN</p>
+            <h1>Tu aroma.<br><em>Tu historia.</em></h1>
+            <p class="brand-tagline" data-tagline>La firma invisible de tu elegancia.</p>
+            <p class="hero-description">Hay fragancias que llegan antes que tú. Encuentra esa que habla de ti, incluso cuando no dices nada.</p>
+            <div class="hero-actions">
+              <a class="button button-dark" href="#catalogo">Explorar fragancias <span aria-hidden="true">↗</span></a>
+              <span class="hero-note">Una selección para cada forma de ser.</span>
+            </div>
+            <div class="hero-proof">
+              <span class="proof-icon" aria-hidden="true">✳</span>
+              <span>Mayor en USD · Detal en Bs.<br><strong>Elige cómo prefieres pagar.</strong></span>
+            </div>
+          </div>
+          <div class="hero-art" aria-label="Ilustración decorativa de una botella de perfume" role="img">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-sun"></div>
+            <div class="art-stem stem-one"></div>
+            <div class="art-stem stem-two"></div>
+            <div class="art-vase"></div>
+            <div class="hero-bottle">
+              <div class="bottle-cap"></div>
+              <div class="bottle-neck"></div>
+              <div class="bottle-body"><span>H<span class="bottle-star">✳</span>E</span><small>EAU DE PARFUM</small></div>
+            </div>
+            <span class="art-caption caption-top">ESENCIA<br><strong>QUE PERDURA</strong></span>
+            <span class="art-caption caption-bottom">01 / TU PRÓXIMA<br>FRAGANCIA FAVORITA</span>
+          </div>
+        </section>
+
+        <div class="benefit-strip" aria-label="Beneficios">
+          <div><span class="benefit-icon">✳</span><span>Selección con intención</span></div>
+          <span class="strip-divider" aria-hidden="true"></span>
+          <div><span class="benefit-icon">◎</span><span>Oferta Mayor USD · Detal Bs.</span></div>
+          <span class="strip-divider" aria-hidden="true"></span>
+          <div><span class="benefit-icon">⌁</span><span>Tu estilo, tu elección</span></div>
+        </div>
+
+        <section class="catalog-section section-shell" id="catalogo">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">LA COLECCIÓN</p>
+              <h2>Encuentra tu <em>esencia.</em></h2>
+            </div>
+            <p class="section-intro">Desde una nota suave hasta un rastro inolvidable. Nombres y precios provienen del PDF; confirma existencias antes del pedido.</p>
+          </div>
+          <div class="catalog-toolbar">
+            <div class="filter-pills" id="category-filters" aria-label="Filtrar por familia olfativa"></div>
+            <label class="search-field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+              <input id="catalog-search" type="search" placeholder="Buscar una fragancia" aria-label="Buscar una fragancia">
+            </label>
+          </div>
+          <div class="catalog-meta"><span id="results-count">0 fragancias</span><label>Ordenar por
+            <select id="sort-products" aria-label="Ordenar fragancias">
+              <option value="featured">Recomendados</option>
+              <option value="name">Nombre A–Z</option>
+              <option value="price-low">Precio USD: menor a mayor</option>
+              <option value="price-high">Precio USD: mayor a menor</option>
+            </select>
+          </label></div>
+          <div class="product-grid" id="product-grid"></div>
+          <div class="catalog-empty" id="catalog-empty" hidden>
+            <div class="empty-flower" aria-hidden="true">✳</div>
+            <p class="eyebrow">UN ESPACIO PARA ALGO ESPECIAL</p>
+            <h3 id="empty-title">Estamos preparando la colección.</h3>
+            <p id="empty-description">Muy pronto podrás explorar fragancias seleccionadas para ti.</p>
+            <button class="text-button" data-action="navigate" data-view="admin">Cargar productos en el catálogo <span aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+
+        <section class="story-section" id="esencia">
+          <div class="story-art">
+            <img class="story-logo" src="assets/brand-logo.png" alt="HZ essence: La firma invisible de tu elegancia." loading="lazy" decoding="async">
+          </div>
+          <div class="story-copy">
+            <p class="eyebrow">NUESTRA ESENCIA</p>
+            <h2>Más que un aroma,<br>una forma de <em>sentirte.</em></h2>
+            <p>Creemos que elegir un perfume es elegir cómo quieres acompañar tus momentos. Por eso, cada detalle importa: la esencia, la experiencia y hasta la forma de pagar.</p>
+            <p>En nuestra tienda verás el precio Mayor en USD como oferta y el precio Detal en bolívares, publicados por separado y con total claridad.</p>
+            <a class="story-link" href="#catalogo">Descubre la colección <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </section>
+
+      <section class="admin-view section-shell" id="admin-view" hidden>
+        <div class="admin-heading">
+          <div>
+            <p class="eyebrow">PANEL DE TIENDA</p>
+            <h1>Tu espacio, <em>tu esencia.</em></h1>
+            <p class="admin-intro">Administra la marca y el catálogo desde este navegador. Los cambios se guardan localmente.</p>
+          </div>
+          <button class="button button-outline" data-action="navigate" data-view="store">← Volver a la tienda</button>
+        </div>
+        <div class="admin-notice"><span aria-hidden="true">i</span><p><strong>Catálogo inicial recuperado del PDF.</strong> Los nombres y precios legibles ya están cargados. Revisa las notas de extracción en el README para los registros que el OCR no permitió confirmar; puedes editar cada producto o importar un catálogo actualizado.</p></div>
+        <div class="admin-layout">
+          <section class="admin-card brand-settings">
+            <div class="card-heading"><div><p class="eyebrow">IDENTIDAD</p><h2>Tu marca</h2></div><span class="card-icon" aria-hidden="true">✳</span></div>
+            <form id="brand-form" class="brand-form">
+              <label>Nombre de la tienda<input id="brand-name-input" name="brandName" maxlength="48" required></label>
+              <label>Frase principal<input id="brand-tagline-input" name="tagline" maxlength="90" required></label>
+              <button class="button button-dark" type="submit">Guardar identidad</button>
+            </form>
+            <div class="currency-note"><span aria-hidden="true">↗</span><p><strong>Mayor en USD · Detal en Bs</strong><br>Se muestran los importes de cada tarifa original. No se convierte ni actualiza ninguna tasa automáticamente.</p></div>
+          </section>
+          <section class="admin-card catalog-management">
+            <div class="card-heading admin-products-heading"><div><p class="eyebrow">INVENTARIO</p><h2>Productos <span class="product-total" id="admin-product-count">0</span></h2></div>
+              <button class="button button-dark" data-action="new-product"><span aria-hidden="true">＋</span> Agregar perfume</button>
+            </div>
+            <div class="import-actions">
+              <button class="text-button" data-action="import-file">↑ Importar CSV / JSON</button>
+              <button class="text-button" data-action="export-json">↓ Exportar respaldo JSON</button>
+              <button class="text-button" data-action="export-csv">↓ Exportar CSV</button>
+              <input id="catalog-file" type="file" accept=".json,.csv,application/json,text/csv" hidden>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Fragancia</th><th>USD · Mayor/oferta</th><th>Bs · Detal</th><th></th></tr></thead>
+                <tbody id="admin-products"></tbody>
+              </table>
+              <div class="admin-empty" id="admin-empty">
+                <span aria-hidden="true">✳</span>
+                <strong>Aún no hay productos</strong>
+                <p>Agrega una fragancia o importa tu catálogo para empezar.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+        <p class="admin-footnote">La información de esta versión se almacena en este navegador. Exporta un respaldo JSON antes de cambiar de dispositivo o limpiar los datos del navegador.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="#inicio" data-action="navigate" data-view="store"><img class="brand-mark-image" src="assets/brand-mark.png" alt=""><span class="brand-name" data-brand>HZ ESSENCE</span></a>
+      <p data-tagline>La firma invisible de tu elegancia.</p>
+      <span>Oferta Mayor en USD · Detal en Bs.</span>
+      <span class="footer-copyright">© <span id="current-year"></span> <span data-brand>HZ ESSENCE</span></span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="app-dialog" id="product-dialog" aria-labelledby="product-dialog-title"></dialog>
+    <dialog class="app-dialog cart-dialog" id="cart-dialog" aria-labelledby="cart-title"></dialog>
+    <dialog class="app-dialog checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title"></dialog>
+  </body>
+</html>
